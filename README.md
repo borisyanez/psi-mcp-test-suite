@@ -35,6 +35,82 @@ cd psi-mcp-test-suite
 composer install
 ```
 
+## MCP Client Scripts
+
+Command-line scripts for interacting with the PSI MCP Server.
+
+### Prerequisites
+
+1. PHPStorm must be running with the PSI MCP Server plugin enabled
+2. The MCP server should be listening on localhost:3000 (default)
+
+### Initialize Connection
+
+```bash
+# Test connection and list available tools
+./scripts/mcp init
+
+# Or with custom host/port
+./scripts/mcp --host localhost --port 3000 init
+```
+
+### List Available Tools
+
+```bash
+./scripts/mcp list-tools
+```
+
+### Move a Single Class
+
+```bash
+# Move GlobalCart.php to App\Entities namespace
+./scripts/mcp move src/GlobalCart.php src/Entities "App\\Entities"
+
+# Move User.php from App\Models to App\Entities
+./scripts/mcp move src/Models/User.php src/Entities "App\\Entities"
+```
+
+### Batch Move Classes
+
+```bash
+# Using preset: move all global classes to App\Entities
+./scripts/mcp batch-move --preset global-to-entities
+
+# Using preset: move all models to App\Entities
+./scripts/mcp batch-move --preset models-to-entities
+
+# Using custom JSON file
+./scripts/mcp batch-move --file my-moves.json
+```
+
+### JSON File Format for Batch Move
+
+```json
+{
+  "moves": [
+    {
+      "source_file": "src/GlobalCart.php",
+      "target_directory": "src/Entities",
+      "new_namespace": "App\\Entities"
+    },
+    {
+      "source_file": "src/GlobalHelper.php",
+      "target_directory": "src/Entities",
+      "new_namespace": "App\\Entities"
+    }
+  ]
+}
+```
+
+### Environment Variables
+
+- `MCP_HOST` - Server host (default: localhost)
+- `MCP_PORT` - Server port (default: 3000)
+
+```bash
+MCP_PORT=3001 ./scripts/mcp init
+```
+
 ## Running Tests
 
 ### Quick Syntax Check

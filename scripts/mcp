@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# MCP Client Wrapper Script
+# Convenience wrapper for mcp-client.py
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+exec python3 "$SCRIPT_DIR/mcp-client.py" "$@"
