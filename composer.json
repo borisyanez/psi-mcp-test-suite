@@ -1,0 +1,22 @@
+{
+    "name": "test/psi-mcp-test-suite",
+    "description": "Test suite for PSI MCP Server PHP class moving functionality",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        },
+        "files": [
+            "src/GlobalCart.php",
+            "src/GlobalHelper.php",
+            "src/GlobalOrder.php"
+        ]
+    },
+    "require": {
+        "php": ">=8.1"
+    },
+    "scripts": {
+        "test": "php tests/run-tests.php",
+        "lint": "php -l src/*.php src/**/*.php"
+    }
+}
